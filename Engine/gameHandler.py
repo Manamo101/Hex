@@ -27,7 +27,8 @@ class GameState:
 
 class GameHandler:
     def __init__(self, rows: int = None, columns: int = None, player1: str = "player1", player2: str = "player2",
-                 game_id: str = None, turn : int = 1):
+                 game_id: str = None, turn : int = 1, file_save = True):
+        self.file_save = file_save
         if game_id is not None:
             self.game_id = game_id
             try:
@@ -50,7 +51,10 @@ class GameHandler:
             self.game_state.current_turn_name = player1 if turn == 1 else player2
             self.game_state.board = [[FieldState.EMPTY.name for _ in range(columns)] for _ in range(rows)]
 
-            self.save_state()
+            print(file_save, self.file_save)
+            if self.file_save:
+                print(f"Game ID: {self.game_state.id}")
+                self.save_state()
 
     def next_turn(self, row, col):
         """Switch the turn to the next player."""
@@ -68,13 +72,16 @@ class GameHandler:
             else:
                 self.game_state.current_turn_name = self.game_state.player1
 
-            self.save_state()
-            return self.game_state.current_turn_color, self.game_state.current_turn_name, result
+            if self.file_save:
+                self.save_state()
+            return self.game_state.current_turn_color, self.game_state.current_turn_name, result.name
         else:
             current_turn_color = self.game_state.current_turn_color
             current_turn_name = self.game_state.current_turn_name
-            self.delete_state()
-            return current_turn_color, current_turn_name, result
+
+            if self.file_save:
+                self.delete_state()
+            return current_turn_color, current_turn_name, result.name
 
     def save_state(self):
         """Save the game state to a JSON file."""
@@ -164,31 +171,4 @@ class GameHandler:
                 if self.game_state.board[row + 1][col + 1] == color.name:
                     self.find_path(row + 1, col + 1, color, previous | {(row + 1, col + 1)})
         return
-
-if __name__ == "__main__":
-    ...
-    # # Example usage
-    gameHandler = GameHandler(3, 2)
-    # game_id = gameHandler.generate_game_id()
-    # print(f"Generated Game ID: {game_id}")
-    #
-    # # Create a new game state
-    # game_state = GameState()
-    # game_state.id = game_id
-    # game_state.player1 = "Player 1"
-    # game_state.player2 = "Player 2"
-    # game_state.current_turn = FieldState.BLACK.name
-    # game_state.board = [[FieldState(random.randint(0, 2)).name for _ in range(5)] for _ in range(5)]
-    #
-    # # Save the game state
-    # gameHandler.save_state(game_state)
-
-    # Load the game state
-    # loaded_game_state = gameHandler.load_state()
-    # print(loaded_game_state)
-    # print(f"Loaded Game ID: {loaded_game_state.id}")
-    # print(f"Player 1: {loaded_game_state.player1}")
-    # print(f"Player 2: {loaded_game_state.player2}")
-    # print(f"Current Turn: {loaded_game_state.current_turn}")
-    # print(f"Board State: {loaded_game_state.board}")
 
