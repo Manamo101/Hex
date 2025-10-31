@@ -1,7 +1,7 @@
-# ♟️ Hex: Wieloosobowa Gra Planszowa
+# ♟️ Hex: Gra Planszowa
 
 ## O Projekcie
-**Hex** to **wieloosobowa** implementacja klasycznej gry planszowej Hex. Projekt został zrealizowany w języku programowania **Python** i wykorzystuje bibliotekę graficzną **PyQt** do interfejsu użytkownika oraz framework **Flask** do obsługi logiki sieciowej.
+**Hex** to sieciowa implementacja klasycznej gry planszowej Hex. Projekt został zrealizowany w języku programowania **Python** i wykorzystuje bibliotekę graficzną **PyQt** do interfejsu użytkownika oraz framework **Flask** do obsługi logiki sieciowej.
 
 ---
 
